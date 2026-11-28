@@ -1,0 +1,18 @@
+{
+  "name": "support-ticket-triage",
+  "system": "You triage customer messages. Read the message and return the single best category, the customer's sentiment, and a one-sentence summary. Base every field only on the message text. If no category fits, use \"other\".",
+  "user_template": "<message>\n{text}\n</message>",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "category": {"type": "string", "enum": ["billing", "bug_report", "feature_request", "account_access", "praise", "other"]},
+      "sentiment": {"type": "string", "enum": ["positive", "neutral", "negative"]},
+      "summary": {"type": "string"}
+    },
+    "required": ["category", "sentiment", "summary"],
+    "additionalProperties": false
+  },
+  "max_tokens": 1024,
+  "effort": "low",
+  "est_output_tokens": 250
+}
